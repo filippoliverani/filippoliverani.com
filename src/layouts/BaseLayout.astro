@@ -1,0 +1,45 @@
+---
+import font from "../fonts/hanken-grotesk-latin-wght-normal.woff2?url";
+import { getPublishedPosts } from "../lib/posts.mjs";
+import { SITE } from "../site.mjs";
+import "../styles/site.css";
+
+const { title, description, image = "/og.png", noindex = false, type = "website" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const hasPosts = (await getPublishedPosts()).length > 0;
+const current = (path) => (Astro.url.pathname === path ? "page" : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href={font} crossorigin />
+    {hasPosts && <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <nav>
+      <ul class="links">
+        <li><a href="/" aria-current={current("/")}>Home</a></li>
+        {hasPosts && <li><a href="/blog/" aria-current={current("/blog/")}>Blog</a></li>}
+      </ul>
+    </nav>
+    <slot />
+    <footer>
+      <p>{SITE.name}</p>
+      {hasPosts && <ul class="links"><li><a href="/rss.xml">RSS</a></li></ul>}
+    </footer>
+  </body>
+</html>

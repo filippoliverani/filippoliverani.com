@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../../lib/posts.mjs";
+
+const posts = await getPublishedPosts();
+---
+<BaseLayout title="Blog: Rails and software engineering, by Filippo Liverani" description="Posts by Filippo Liverani on Ruby on Rails and software development." noindex={posts.length === 0}>
+  <main>
+    <h1 class="page-title">Blog</h1>
+    {posts.length === 0 ? <p>No posts yet.</p> : (
+      <ul class="entries column">
+        {posts.map(({ id, data }) => (
+          <li>
+            <h2><a href={`/blog/${id}/`}>{data.title}</a></h2>
+            {/* Descriptions are plain strings; a backtick pair in one marks code. */}
+            <p>{data.description.split("`").map((part, index) => (index % 2 ? <code>{part}</code> : part))}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </main>
+</BaseLayout>

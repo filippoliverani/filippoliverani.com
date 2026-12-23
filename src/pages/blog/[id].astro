@@ -1,0 +1,24 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts } from "../../lib/posts.mjs";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description } = post.data;
+const { Content } = await render(post);
+---
+<BaseLayout title={title} description={description.replaceAll("`", "")} type="article">
+  <main>
+    <article class="column">
+      <h1 class="page-title">{title}</h1>
+      <div class="post-body">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

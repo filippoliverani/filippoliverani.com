@@ -1,0 +1,27 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { SITE } from "../site.mjs";
+
+const { sections } = Astro.props;
+---
+<header class="intro row">
+  <div class="aside">
+    <Picture src={portrait} formats={["avif", "webp"]} widths={[160, 320, 480]} sizes="(max-width: 720px) 96px, 160px" alt="Portrait of Filippo Liverani" loading="eager" fetchpriority="high" />
+    <nav aria-label="On this page">
+      <ul class="links">
+        {sections.map(({ id, title }) => <li><a href={`#${id}`}>{title}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div>
+    <h1>{SITE.name}</h1>
+    <p class="role">{SITE.role}</p>
+    <p class="lead">{SITE.bio[0]}</p>
+    <p>{SITE.bio[1]}</p>
+    <ul class="links">
+      <li><a rel="me" href={SITE.linkedin}>LinkedIn</a></li>
+      <li><a rel="me" href={SITE.github}>GitHub</a></li>
+    </ul>
+  </div>
+</header>

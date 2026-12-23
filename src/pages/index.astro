@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import ExperienceTimeline from "../components/ExperienceTimeline.astro";
+import Intro from "../components/Intro.astro";
+import ProjectList from "../components/ProjectList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../site.mjs";
+
+const experience = (await getCollection("experience")).sort((a, b) => b.data.start - a.data.start);
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+
+// One list orders the sections and names their anchors; the intro links to each.
+const sections = [
+  { id: "open-source", title: "Open source", List: ProjectList, entries: projects },
+  { id: "experience", title: "Experience", List: ExperienceTimeline, entries: experience },
+];
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: Astro.site,
+  jobTitle: SITE.jobTitle,
+  worksFor: { "@type": "Organization", name: SITE.employer },
+  description: SITE.description,
+  sameAs: [SITE.linkedin, SITE.github],
+};
+---
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(person).replaceAll("<", "\\u003c")} />
+  <main>
+    <Intro sections={sections} />
+    {sections.map(({ id, title, List, entries }) => (
+      <section id={id}>
+        <h2>{title}</h2>
+        <List entries={entries} />
+      </section>
+    ))}
+  </main>
+</BaseLayout>

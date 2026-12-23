@@ -1,0 +1,18 @@
+---
+const { entries } = Astro.props;
+---
+<ul class="entries">
+  {entries.map(({ data }) => {
+    const link = data.url ?? data.repo;
+    return (
+      <li class="row">
+        <h3>{link ? <a href={link}>{data.title}</a> : data.title}</h3>
+        <div>
+          <p>{data.description}</p>
+          {data.tech.length > 0 && <p class="tech">{data.tech.join(", ")}</p>}
+          {data.repo && data.repo !== link && <p class="repo"><a href={data.repo} aria-label={`${data.title} on GitHub`}>GitHub</a></p>}
+        </div>
+      </li>
+    );
+  })}
+</ul>

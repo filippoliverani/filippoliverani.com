@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Audits this workflow and dependabot.yml: unpinned actions, credentials, injection.
+      - name: Workflow security
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          version: 1.33.1
+          advanced-security: false
+      # The Go checksum database pins the module; the runner has Go and shellcheck.
+      - name: Workflow lint
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - name: Tests
+        run: node --test ./*.test.mjs
+      - name: Site
+        run: npm ci && npm run build
+      - name: JavaScript syntax
+        run: git ls-files '*.js' '*.mjs' | xargs -n 1 node --check
+      - name: JavaScript lint
+        run: npx --yes oxlint@1.98.0 --deny-warnings

@@ -1,0 +1,20 @@
+---
+const { entries } = Astro.props;
+
+// Dates in the content files are UTC midnights; another zone would shift the month.
+// en-US because en-GB shortens September to "Sept", four letters among three-letter months.
+const month = (date) => date.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const machineMonth = (date) => date.toISOString().slice(0, 7);
+---
+<ol class="entries">
+  {entries.map(({ data }) => (
+    <li class="row">
+      <p class="key"><time datetime={machineMonth(data.start)}>{month(data.start)}</time> – {data.end ? <time datetime={machineMonth(data.end)}>{month(data.end)}</time> : "Present"}</p>
+      <div>
+        <h3>{data.role}</h3>
+        <p class="org">{data.url ? <a href={data.url}>{data.company}</a> : data.company}{data.location && `, ${data.location}`}</p>
+        {data.highlights.length > 0 && <ul class="highlights">{data.highlights.map((highlight) => <li>{highlight}</li>)}</ul>}
+      </div>
+    </li>
+  ))}
+</ol>
