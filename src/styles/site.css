@@ -174,7 +174,9 @@ main {
   font-size: 16px;
 }
 
-section {
+/* A rule opens each section, and the link back to the blog under a post. */
+section,
+article > nav {
   margin-top: var(--space-5);
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
@@ -274,9 +276,17 @@ section[id] {
   letter-spacing: -0.01em;
 }
 
-/* Pages with no key rail (blog index, post) keep the reading measure. */
-.column {
+/* Pages with no key rail keep the reading measure: the blog index, and in a post its title, its prose and its link back. */
+.column,
+.post-body > * {
   max-width: var(--measure);
+}
+
+/* A code block wider than the measure grows into the page width before it scrolls. */
+.post-body > pre {
+  width: max-content;
+  min-width: min(100%, var(--measure));
+  max-width: 100%;
 }
 
 .page-title + * {
@@ -316,6 +326,20 @@ section[id] {
   padding-left: var(--space-2);
   border-left: 2px solid var(--line);
   color: var(--muted);
+}
+
+.post-body table {
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.post-body th,
+.post-body td {
+  padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
 }
 
 .post-body img {
@@ -383,7 +407,8 @@ pre code {
     line-height: 34px;
   }
 
-  section {
+  section,
+  article > nav {
     margin-top: var(--space-4);
   }
 
