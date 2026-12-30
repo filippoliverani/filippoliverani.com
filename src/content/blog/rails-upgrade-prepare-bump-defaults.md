@@ -4,12 +4,12 @@ description: "Fix deprecations on the old version, change the version alone, app
 pubDate: 2026-12-23
 ---
 
-On a large commerce app, my Rails upgrade strategy is to split each major
-version into three changes. The first fixes deprecations and incompatibilities
-while the app still runs the old version. The second changes the version and
-little else. The third applies the new defaults. The app runs on Solidus and
-started from Rails 6.1, Ruby 3.0 and Solidus 3.4, and its pull requests record
-what each step held and what each bump still broke.
+My Rails upgrade strategy is to split each major version into three changes. The
+first fixes deprecations and incompatibilities while the app still runs the old
+version. The second changes the version and little else. The third applies the
+new defaults. The app behind this post runs on Solidus and started from Rails
+6.1, Ruby 3.0 and Solidus 3.4, and its pull requests record what each step held
+and what each bump still broke.
 
 ## Prepare on the old version
 

@@ -6,8 +6,8 @@ pubDate: 2026-12-23
 
 When the CDN cache key is only the URL, a URL may be publicly cacheable only if
 every visitor who can get a hit on it should see the same body. I took that rule
-from an incident on a large Rails commerce app, where a page and a geo redirect
-shared one URL and the edge served each of them to the wrong countries.
+from an incident on a storefront where a page and a geo redirect shared one URL,
+and the edge served each of them to the wrong countries.
 
 ## One URL, two answers
 

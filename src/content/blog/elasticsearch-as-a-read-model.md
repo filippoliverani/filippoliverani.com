@@ -7,8 +7,8 @@ pubDate: 2026-12-23
 You can use Elasticsearch as a read model for the pages that cost the most to
 build. Store the object the page renders inside the index document, rebuild it
 in a background job when the data changes, and read it back without touching
-Postgres. I did this on a large Rails commerce app, for the product listing
-first and for the product pages after it. This post covers the design, the
+Postgres. I did this on a storefront, for the product listing first and for the
+product pages after it. This post covers the design, the
 fallback, what I measured, and the cache-warming pipeline I deleted afterwards.
 
 ## The cold-cache cliff

@@ -5,7 +5,7 @@ pubDate: 2026-12-23
 ---
 
 An Elasticsearch 429 with `circuit_breaking_exception` and "Data too large" is
-not always about a large response. On a large Rails commerce app, a crawler kept
+not always about a large response. The one I hit came from a crawler that kept
 requesting a search URL with a very long search string, and Elasticsearch
 refused the query before running it. The page still rendered, slowly, through a
 fallback search. The error said that this one request wanted to reserve about

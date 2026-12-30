@@ -6,9 +6,9 @@ pubDate: 2026-12-23
 
 A stale fragment cache starts with a small edit: you change the code inside a
 cached block, the key stays the same, and Rails serves the old output until the
-entry expires. On a large Rails commerce app I added a version to the cache key,
-and a RuboCop cop that reads the diff against the main branch and fails when a
-cached block changed and its version did not.
+entry expires. To catch that, I added a version to the app's cache keys, and a
+RuboCop cop that reads the diff against the main branch and fails when a cached
+block changed and its version did not.
 
 ## What Rails covers on its own
 

@@ -4,10 +4,10 @@ description: "A coding agent is done when one local command passes the checks CI
 pubDate: 2026-12-23
 ---
 
-A coding agent needs a definition of done that it can run. On a large Rails
-commerce app I work on, an agent's task is done when `bin/ci --changed` has
-passed: one local command, which runs the checks CI runs on the files the task
-touched. Engineers on the team and their agents use it before each commit.
+A coding agent needs a definition of done that it can run. On my team, an
+agent's task is done when `bin/ci --changed` has passed: one local command,
+which runs the checks CI runs on the files the task touched. Engineers and their
+agents use it before each commit.
 
 Most of what I learned came after the first version worked. The gate is code
 like any other, and twice it passed green while checking nothing.

@@ -4,8 +4,8 @@ description: "A Nokogiri XPath SyntaxError in the worker only, with web and the 
 pubDate: 2026-12-23
 ---
 
-After a dependency bump on a large Rails commerce app, every background job that
-read a rich text body raised a `Nokogiri::XML::XPath::SyntaxError`:
+After a dependency bump, every background job that read a rich text body raised a
+`Nokogiri::XML::XPath::SyntaxError`:
 
 ```text
 ERROR: Invalid expression: .//*:action-text-attachment | self::*:action-text-attachment

@@ -4,10 +4,10 @@ description: "A Rails app slowed down before its traffic peak, with idle servers
 pubDate: 2026-12-23
 ---
 
-On a product launch day, a large Rails commerce app got slow at about a quarter
-of the traffic it then handled at the peak without trouble. The cause was a
-cache purge on every CMS publish: each one cold-started the edge, the view
-fragments and the content cache at once. More servers would not have helped, and
+On a product launch day, a Rails storefront got slow at about a quarter of the
+traffic it then handled at the peak without trouble. The cause was a cache purge
+on every CMS publish: each one cold-started the edge, the view fragments and the
+content cache at once. More servers would not have helped, and
 my first reading of the job traces was wrong.
 
 ## Slow before the peak

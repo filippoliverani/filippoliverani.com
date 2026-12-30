@@ -20,8 +20,8 @@ These are three things from the book that I still use at work.
 
 ## Don't assume it, prove it
 
-When Elasticsearch refused a search on a large Rails app, the obvious suspect
-was the size of the response. I wrote one check per hypothesis before choosing a
+When Elasticsearch refused a search in production, the obvious suspect was the
+size of the response. I wrote one check per hypothesis before choosing a
 fix, and the obvious one was wrong. Without that habit I could have shipped a
 reasonable fix for a problem we didn't have. The whole story is in
 [The Elasticsearch 429 that was not about result size](/blog/elasticsearch-429-fuzzy-queries/).

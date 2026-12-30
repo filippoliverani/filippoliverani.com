@@ -5,10 +5,10 @@ pubDate: 2026-12-23
 ---
 
 Rails deadlocks all raise `ActiveRecord::Deadlocked`, and they do not all have
-the same cause. On a large Rails commerce app built on Solidus, with Postgres
-and Sidekiq, I fixed deadlocks from five different sources. The standard advice,
-a consistent lock order, was the fix for one of them. This is the list, with
-what each source looked like and what removed it.
+the same cause. In one Solidus shop, with Postgres and Sidekiq, I fixed
+deadlocks from five different sources. The standard advice, a consistent lock
+order, was the fix for one of them. This is the list, with what each source
+looked like and what removed it.
 
 ## 1. Stock updates that fan out through callbacks
 
