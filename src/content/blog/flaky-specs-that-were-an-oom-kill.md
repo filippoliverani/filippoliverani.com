@@ -3,6 +3,7 @@ title: "Tab crashed in CI: flaky specs were an out-of-memory kill"
 description: "Browser specs failing in CI with tab crashed look flaky. CI usage data showed Chrome was killed for memory, and every retry reused the same dead browser."
 pubDate: 2026-12-23
 undated: true
+order: 15
 ---
 
 Browser specs that fail in CI with

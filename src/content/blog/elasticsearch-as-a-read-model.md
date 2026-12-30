@@ -3,6 +3,7 @@ title: "Elasticsearch as a read model for a Rails storefront"
 description: "Cold caches made listing and product pages slow. How I served them from the Elasticsearch index a Rails app already had, with a fallback to the database."
 pubDate: 2026-12-23
 undated: true
+order: 3
 ---
 
 You can use Elasticsearch as a read model for the pages that cost the most to

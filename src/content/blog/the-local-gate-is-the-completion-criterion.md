@@ -3,6 +3,7 @@ title: "The local gate is the completion criterion for coding agents"
 description: "A coding agent is done when one local command passes the checks CI runs. Mine passed green twice while checking nothing, and this is how I hardened it."
 pubDate: 2026-12-23
 undated: true
+order: 5
 ---
 
 A coding agent needs a definition of done that it can run. On my team, an

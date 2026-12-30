@@ -3,6 +3,7 @@ title: "Background jobs in Rails: design every job to run twice"
 description: "What running Sidekiq behind a large Rails app taught me: what to move off the request, how to write jobs that survive a rerun, and which queues to drop."
 pubDate: 2026-12-23
 undated: true
+order: 9
 ---
 
 Background jobs in Rails run more than once, wait in a queue for longer than you

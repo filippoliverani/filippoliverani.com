@@ -3,6 +3,7 @@ title: "Gemfile order broke XPath: Nokogiri, libvips and a preload"
 description: "A Nokogiri XPath SyntaxError in the worker only, with web and the test suite green: one auto-required gem above Nokogiri in the Gemfile was the cause."
 pubDate: 2026-12-23
 undated: true
+order: 13
 ---
 
 After a dependency bump, every background job that read a rich text body raised a

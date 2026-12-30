@@ -38,4 +38,5 @@ Copy from sheep-it's `site/` (linked above) where it has the mechanism. Otherwis
 - Schemas are in `src/content.config.ts`. A frontmatter error fails the build, and that is the only content check.
 - A blog post is one markdown file in `src/content/blog/`; its filename is its URL slug. With `draft: true` it is built in `astro dev` only.
 - A post's `pubDate` orders the blog list and is stated in the feed, the meta tags and the structured data. With `undated: true` it only orders: the 16 posts first published together on 2026-12-23 carry it, and a new post does not. No post shows a date on the page, and no date is ever set to a day the post was not published.
+- Posts that share a `pubDate` are ranked by `order`, lowest first: the 16 carry 1 to 16, and a new post needs none.
 - `src/lib/posts.mjs` is the only file that reads the `blog` collection. With no published post, the Blog nav link and the RSS `<link>` disappear and `/blog/` says "No posts yet" with `noindex`. This is intended.

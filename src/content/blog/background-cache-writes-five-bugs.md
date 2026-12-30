@@ -3,6 +3,7 @@ title: "Async cache writes in Rails: five bugs in a thread pool"
 description: "Moving Rails.cache.write to a thread pool takes one line and breaks five things, from write order to return values. The probes that show it, and the fix."
 pubDate: 2026-12-23
 undated: true
+order: 2
 ---
 
 Async cache writes in Rails take one line: move `Rails.cache.write` to a thread

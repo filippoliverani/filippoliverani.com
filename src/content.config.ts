@@ -38,6 +38,8 @@ const blog = defineCollection({
     pubDate: z.coerce.date(),
     // True keeps the date out of the feed, the meta tags and the structured data; pubDate still orders the list.
     undated: z.boolean().default(false),
+    // Ranks the posts that share a pubDate, lowest first.
+    order: z.number().default(0),
     draft: z.boolean().default(false),
   }),
 });

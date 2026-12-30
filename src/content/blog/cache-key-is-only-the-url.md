@@ -3,6 +3,7 @@ title: "When the CDN cache key is only the URL, geo redirects break"
 description: "One URL returned a page to some visitors and a geo redirect to the rest. With a URL-only CDN cache key, both answers were served to the wrong countries."
 pubDate: 2026-12-23
 undated: true
+order: 7
 ---
 
 When the CDN cache key is only the URL, a URL may be publicly cacheable only if

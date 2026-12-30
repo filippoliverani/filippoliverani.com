@@ -3,6 +3,7 @@ title: "When a coding agent ignores a rule, stop rewording the rule"
 description: "A rule in a prompt is a request, a script is a wall. The six-tier ladder I use to move a rule out of the prompt, and the probes that show if a fix held."
 pubDate: 2026-12-23
 undated: true
+order: 4
 ---
 
 When a coding agent ignores a rule, I no longer reword the rule. A rule in a
