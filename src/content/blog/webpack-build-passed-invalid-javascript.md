@@ -139,7 +139,7 @@ first, the reproduction writes the broken chunk again.
 
 ## The check: node --check on every built file
 
-This is the whole script:
+This is the whole script. It needs Node 22 or later, for `fs.globSync`:
 
 ```js
 const { spawnSync } = require('child_process');
