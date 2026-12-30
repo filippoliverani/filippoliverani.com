@@ -4,6 +4,7 @@ import ExperienceTimeline from "../components/ExperienceTimeline.astro";
 import Intro from "../components/Intro.astro";
 import ProjectList from "../components/ProjectList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { jsonLd } from "../lib/json-ld.mjs";
 import { SITE } from "../site.mjs";
 
 const experience = (await getCollection("experience")).sort((a, b) => b.data.start - a.data.start);
@@ -27,7 +28,7 @@ const person = {
 };
 ---
 <BaseLayout title={SITE.title} description={SITE.description}>
-  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(person).replaceAll("<", "\\u003c")} />
+  <script slot="head" is:inline type="application/ld+json" set:html={jsonLd(person)} />
   <main>
     <Intro sections={sections} />
     {sections.map(({ id, title, List, entries }) => (
