@@ -2,6 +2,7 @@
 title: "A lint that reads the diff: catching stale Rails caches"
 description: "Change the code inside a cached block, forget the cache key, and Rails serves the old output. A RuboCop cop that reads the git diff can catch that in CI."
 pubDate: 2026-12-23
+undated: true
 ---
 
 A stale fragment cache starts with a small edit: you change the code inside a

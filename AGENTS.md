@@ -14,7 +14,7 @@ Run `npm ci` first when `node_modules` is missing or older than `package-lock.js
 
 ## Invariants
 
-- **No client JavaScript**: no `<script>` that runs, no `client:*`, no UI framework integration. The one `<script>` allowed is the `application/ld+json` data block on the home page, which describes the site's owner to search engines. `rg -P '<script(?! type="application/ld\+json")'` on the built pages finds nothing.
+- **No client JavaScript**: no `<script>` that runs, no `client:*`, no UI framework integration. The only `<script>` allowed is an `application/ld+json` data block, one per page: on the home page it describes the site's owner to search engines, on a blog post it describes the post. Write it through `src/lib/json-ld.mjs`. `rg -P '<script(?! type="application/ld\+json")'` on the built pages finds nothing.
 - **English only**, and **contact is LinkedIn and GitHub only**: no email address, no form.
 - **One stylesheet**, `src/styles/site.css`, with raw colour values only in `:root`. No Tailwind.
 - **No TypeScript toolchain**: no `tsconfig.json`, `typescript` or `astro check`. The two `.ts` files (`cloudflare.config.ts`, `src/content.config.ts`) need none.
@@ -37,4 +37,5 @@ Copy from sheep-it's `site/` (linked above) where it has the mechanism. Otherwis
 - Career facts come from the resume, which is kept outside git at `memory/resume.md`. `src/content/experience/` and `src/content/projects/` hold the selection the site shows, so a new role goes in the resume first.
 - Schemas are in `src/content.config.ts`. A frontmatter error fails the build, and that is the only content check.
 - A blog post is one markdown file in `src/content/blog/`; its filename is its URL slug. With `draft: true` it is built in `astro dev` only.
+- A post's `pubDate` orders the blog list and is stated in the feed, the meta tags and the structured data. With `undated: true` it only orders: the 16 posts first published together on 2026-12-23 carry it, and a new post does not. No post shows a date on the page, and no date is ever set to a day the post was not published.
 - `src/lib/posts.mjs` is the only file that reads the `blog` collection. With no published post, the Blog nav link and the RSS `<link>` disappear and `/blog/` says "No posts yet" with `noindex`. This is intended.

@@ -2,6 +2,7 @@
 title: "Every Solidus decorator loaded twice: load meets Zeitwerk"
 description: "A Solidus tax extension registered a payment callback twice, because solidus_support loads decorator files that Zeitwerk also autoloads. Cause and fix."
 pubDate: 2026-12-23
+undated: true
 ---
 
 When a Solidus decorator is loaded twice, everything its `prepended` hook

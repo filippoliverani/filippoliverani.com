@@ -2,6 +2,7 @@
 title: "Rails cache stampede: expire the cache key, don't delete it"
 description: "Deleting a hot cache key sends every request to recompute it. Expire it and race_condition_ttl serves the old value. What that costs on Redis, measured."
 pubDate: 2026-12-23
+undated: true
 ---
 
 Deleting a hot cache key is a reliable way to cause a Rails cache stampede:

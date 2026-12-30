@@ -2,6 +2,7 @@
 title: "Rails upgrade strategy: prepare, bump, then apply defaults"
 description: "Fix deprecations on the old version, change the version alone, apply the new defaults last. What each Rails, Ruby and Solidus bump still broke on one app."
 pubDate: 2026-12-23
+undated: true
 ---
 
 My Rails upgrade strategy is to split each major version into three changes. The

@@ -2,6 +2,7 @@
 title: "The Elasticsearch 429 that was not about result size"
 description: "A long search string made Elasticsearch reserve half the heap before running a fuzzy query. How I disproved the obvious cause and then bounded the input."
 pubDate: 2026-12-23
+undated: true
 ---
 
 An Elasticsearch 429 with `circuit_breaking_exception` and "Data too large" is

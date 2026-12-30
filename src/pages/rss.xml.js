@@ -1,5 +1,5 @@
 import rss from "@astrojs/rss";
-import { getPublishedPosts } from "../lib/posts.mjs";
+import { getPublishedPosts, publishedOn } from "../lib/posts.mjs";
 import { SITE } from "../site.mjs";
 
 export async function GET(context) {
@@ -11,7 +11,7 @@ export async function GET(context) {
     items: posts.map(({ id, data }) => ({
       title: data.title,
       description: data.description.replaceAll("`", ""),
-      pubDate: data.pubDate,
+      pubDate: publishedOn({ data }),
       link: `/blog/${id}/`,
     })),
   });

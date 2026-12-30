@@ -2,6 +2,7 @@
 title: "Launch day got slow at a quarter of peak: cache purge storm"
 description: "A Rails app slowed down before its traffic peak, with idle servers. Every CMS publish purged the edge, the view fragments and the content cache at once."
 pubDate: 2026-12-23
+undated: true
 ---
 
 On a product launch day, a Rails storefront got slow at about a quarter of the

@@ -2,6 +2,7 @@
 title: "A field guide to Rails deadlocks: five sources, five fixes"
 description: "ActiveRecord::Deadlocked has more than one cause. Five sources from one Solidus shop, from stock callbacks to a touch cascade, with the fix for each one."
 pubDate: 2026-12-23
+undated: true
 ---
 
 Rails deadlocks all raise `ActiveRecord::Deadlocked`, and they do not all have

@@ -36,6 +36,8 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    // True keeps the date out of the feed, the meta tags and the structured data; pubDate still orders the list.
+    undated: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

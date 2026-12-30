@@ -2,6 +2,7 @@
 title: "A Rails storefront behind a CDN: everything that broke"
 description: "Full-page caching of Rails HTML at the CDN edge takes one header. Then CSRF tokens, flash, cookies, session timeouts and deploys break, one at a time."
 pubDate: 2026-12-23
+undated: true
 ---
 
 Full-page caching of Rails HTML behind a CDN takes one header. On a large Rails
