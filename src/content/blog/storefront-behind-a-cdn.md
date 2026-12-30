@@ -4,6 +4,7 @@ description: "Full-page caching of Rails HTML at the CDN edge takes one header. 
 pubDate: 2026-12-23
 undated: true
 order: 1
+featured: true
 ---
 
 Full-page caching of Rails HTML behind a CDN takes one header. On a large Rails

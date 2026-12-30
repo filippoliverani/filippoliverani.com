@@ -4,6 +4,7 @@ description: "Cold caches made listing and product pages slow. How I served them
 pubDate: 2026-12-23
 undated: true
 order: 3
+featured: true
 ---
 
 You can use Elasticsearch as a read model for the pages that cost the most to

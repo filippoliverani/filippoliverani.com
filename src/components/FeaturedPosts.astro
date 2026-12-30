@@ -1,0 +1,13 @@
+---
+import PostList from "./PostList.astro";
+
+const { entries } = Astro.props;
+---
+<div class="row">
+  <div>
+    <PostList entries={entries} heading="h3" />
+    <ul class="links">
+      <li><a href="/blog/">All posts</a></li>
+    </ul>
+  </div>
+</div>

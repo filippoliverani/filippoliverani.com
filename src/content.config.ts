@@ -40,6 +40,8 @@ const blog = defineCollection({
     undated: z.boolean().default(false),
     // Ranks the posts that share a pubDate, lowest first.
     order: z.number().default(0),
+    // True lists the post in the home page's Writing section.
+    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

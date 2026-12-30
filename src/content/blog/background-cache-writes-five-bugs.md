@@ -4,6 +4,7 @@ description: "Moving Rails.cache.write to a thread pool takes one line and break
 pubDate: 2026-12-23
 undated: true
 order: 2
+featured: true
 ---
 
 Async cache writes in Rails take one line: move `Rails.cache.write` to a thread

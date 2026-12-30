@@ -42,7 +42,7 @@ draft: true
 ---
 ```
 
-`pubDate` sets the order of the blog list and the date in the feed, the meta tags and the structured data. The visible page does not show it. With `undated: true`, `pubDate` only sets the order. Posts with the same `pubDate` are ranked by `order`, lowest first. A draft shows in `npm run dev` only. Remove `draft` to publish it. The feed is at `/rss.xml`.
+`pubDate` sets the order of the blog list and the date in the feed, the meta tags and the structured data. The visible page does not show it. With `undated: true`, `pubDate` only sets the order. Posts with the same `pubDate` are ranked by `order`, lowest first. A post with `featured: true` is also listed under Writing on the home page. A draft shows in `npm run dev` only. Remove `draft` to publish it. The feed is at `/rss.xml`.
 
 ## Deploy
 

@@ -1,20 +1,24 @@
 ---
 import { getCollection } from "astro:content";
 import ExperienceTimeline from "../components/ExperienceTimeline.astro";
+import FeaturedPosts from "../components/FeaturedPosts.astro";
 import Intro from "../components/Intro.astro";
 import ProjectList from "../components/ProjectList.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { jsonLd } from "../lib/json-ld.mjs";
+import { getPublishedPosts } from "../lib/posts.mjs";
 import { SITE } from "../site.mjs";
 
 const experience = (await getCollection("experience")).sort((a, b) => b.data.start - a.data.start);
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const featured = (await getPublishedPosts()).filter(({ data }) => data.featured);
 
-// One list orders the sections and names their anchors; the intro links to each.
+// One list orders the sections and names their anchors; the intro links to each. A section with no entry is left out.
 const sections = [
   { id: "open-source", title: "Open source", List: ProjectList, entries: projects },
   { id: "experience", title: "Experience", List: ExperienceTimeline, entries: experience },
-];
+  { id: "writing", title: "Writing", List: FeaturedPosts, entries: featured },
+].filter(({ entries }) => entries.length > 0);
 
 const person = {
   "@context": "https://schema.org",
