@@ -1,6 +1,6 @@
 ---
 title: Umarell
-description: A Ruby gem that runs five static code analyzers with one command, bundler-audit, brakeman, rubocop, erb_lint and reek. Each tool keeps its own configuration, and the exit status says whether any of them reported a problem.
+description: An all-in-one quality gate, in a Ruby gem, for the Ruby or Rails code a coding agent, or you, changed. One command runs up to twenty checks, and its exit status says whether one of them failed. It also lists the findings a change silenced instead of fixing, such as a new rubocop:disable comment.
 url: https://umarell.filippoliverani.com
 repo: https://github.com/filippoliverani/umarell
 order: 5
